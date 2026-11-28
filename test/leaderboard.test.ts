@@ -36,6 +36,13 @@ describe("mergeScore", () => {
 		expect(better.board.top.map((x) => [x.id, x.score])).toEqual([["b", 400], ["a", 300]]);
 	});
 
+	it("updates a player's name without a better score", () => {
+		const start = board(e("a", 300), { ...e("b", 200), name: "OLD" });
+		const r = mergeScore(start, { ...e("b", 100), name: "NEW" }, T);
+		expect(r).toMatchObject({ changed: true, rank: 2, improved: false });
+		expect(r.board.top[1]).toMatchObject({ id: "b", name: "NEW", score: 200 });
+	});
+
 	it(`trims to the top ${TOP_N}`, () => {
 		const full = board(...Array.from({ length: TOP_N }, (_, i) => e("p" + i, 1000 - i)));
 		const low = mergeScore(full, e("x", 1), T);

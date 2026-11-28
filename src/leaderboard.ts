@@ -30,11 +30,14 @@ export interface MergeResult {
 }
 
 // Merge `entry` into `board`: a player keeps only their best score; ties rank the earlier score
-// higher; the list is trimmed to TOP_N.
+// higher; the list is trimmed to TOP_N. A player who changed their name gets it updated in place
+// even when the score doesn't improve.
 export function mergeScore(board: Board, entry: Entry, now: string): MergeResult {
 	const prev = board.top.findIndex((e) => e.id === entry.id);
 	if (prev >= 0 && board.top[prev].score >= entry.score) {
-		return { board, changed: false, rank: prev + 1, improved: false };
+		if (board.top[prev].name === entry.name) return { board, changed: false, rank: prev + 1, improved: false };
+		const top = board.top.map((e, i) => (i === prev ? { ...e, name: entry.name } : e));
+		return { board: { ...board, updated: now, top }, changed: true, rank: prev + 1, improved: false };
 	}
 	const rest = board.top.filter((e) => e.id !== entry.id);
 	// Insert after every entry with an equal or higher score (earlier scores win ties).

@@ -20,6 +20,7 @@ export interface ScorePost {
 	level: number;
 	score: number;
 	app: string;
+	name?: string; // arcade-style initials: exactly 3 letters A-Z
 	replay?: unknown;
 }
 
@@ -38,6 +39,10 @@ export function parseScorePost(body: unknown): ScorePost | string {
 	if (!isInt(b.score, 1, MAX_SCORE)) return "bad score";
 	if (typeof b.app !== "string" || !/^[0-9A-Za-z.+-]{1,32}$/.test(b.app)) return "bad app";
 	const post: ScorePost = { id: b.id, token: b.token, gen: b.gen, level: b.level, score: b.score, app: b.app };
+	if (b.name !== undefined) {
+		if (typeof b.name !== "string" || !NAME.test(b.name)) return "bad name";
+		post.name = b.name;
+	}
 	if (b.replay !== undefined) {
 		if (new TextEncoder().encode(JSON.stringify(b.replay)).length > MAX_REPLAY_BYTES) return "replay too large";
 		post.replay = b.replay;
@@ -45,7 +50,10 @@ export function parseScorePost(body: unknown): ScorePost | string {
 	return post;
 }
 
-// Anonymous display tag for the pre-release (nicknames come later).
+// Player initials, like old arcade games.
+export const NAME = /^[A-Z]{3}$/;
+
+// Display tag for a player who hasn't set initials.
 export function anonName(id: string): string {
 	return "anon-" + id.slice(0, 4);
 }

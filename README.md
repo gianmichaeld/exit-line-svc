@@ -18,19 +18,21 @@ number becomes a different puzzle, so each generator version has its own leaderb
 ### Posting a score
 
 ```json
-{ "id": "…", "token": "…", "gen": 1, "level": 7, "score": 1840, "app": "0.4.1", "replay": {} }
+{ "id": "…", "token": "…", "gen": 1, "level": 7, "score": 1840, "app": "0.4.1", "name": "ABC", "replay": {} }
 ```
 
 The Worker checks the token, merges the score into `v{gen}/{level}.json` and writes the file back
 only if nobody else changed it in the meantime (an R2 conditional write); otherwise it re-reads and
 tries again. A player appears at most once per level, with their best score. Equal scores rank the
-earlier one higher.
+earlier one higher. `name` is optional arcade-style initials (exactly 3 letters A-Z); without it the
+entry shows `anon-` and the start of the ID. Posting new initials updates them in that level's list
+even if the score isn't better.
 
 ### A level file
 
 ```json
 { "gen": 1, "level": 7, "updated": "2026-11-28T18:00:00.000Z",
-  "top": [ { "id": "3fbd…", "name": "anon-3fbd", "score": 1840, "app": "0.4.1",
+  "top": [ { "id": "3fbd…", "name": "ABC", "score": 1840, "app": "0.4.1",
              "at": "2026-11-28T17:55:12.000Z" } ] }
 ```
 
@@ -45,10 +47,11 @@ leaders can be checked once verification exists.
 
 - **Player ID**: random, made by the server; not linked to your device, account or name. Public in
   the level files.
+- **Initials**: the 3 letters you choose in the game, if any. Public in the level files.
 - **Per score**: generator version, level, score, game version, time, and an optional replay (the
   order and timing of your taps). Everything except the replay is public in the level files; the
   replay is private and only kept while you're in that level's top 50.
-- **Not collected**: names, e-mail, device IDs, location. Your IP address is used only by
+- **Not collected**: real names, e-mail, device IDs, location. Your IP address is used only by
   Cloudflare's in-memory rate limiter and is never stored by this service.
 
 Online scores are off in the game until you turn them on.

@@ -53,6 +53,14 @@ describe("posting scores", () => {
 		expect(await file(1, 3)).toBeNull(); // generator versions are separate leaderboards
 	});
 
+	it("shows initials when given, and updates them", async () => {
+		const p = await player();
+		await submit(p, 100, { name: "ABC" });
+		expect((await file())!.data.top[0].name).toBe("ABC");
+		expect((await submit(p, 50, { name: "XYZ" })).body).toEqual({ rank: 1, improved: false });
+		expect((await file())!.data.top[0]).toMatchObject({ name: "XYZ", score: 100 });
+	});
+
 	it("keeps a player's best and reports ranks", async () => {
 		const [a, b] = [await player(), await player()];
 		expect((await submit(a, 300)).body).toEqual({ rank: 1, improved: true });
@@ -112,6 +120,9 @@ describe("rejections", () => {
 		["missing gen", { gen: undefined }],
 		["bad app version", { app: "<script>" }],
 		["huge replay", { replay: "x".repeat(17 * 1024) }],
+		["lowercase initials", { name: "abc" }],
+		["4-letter initials", { name: "ABCD" }],
+		["initials with a digit", { name: "AB1" }],
 	])("rejects %s", async (_, extra) => {
 		expect((await submit(await player(), 100, extra)).status).toBe(400);
 	});
