@@ -1,0 +1,21 @@
+{
+  "name": "exit-line-svc",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Online rankings for Exit Line: a Cloudflare Worker that keeps per-level top-50 files in R2.",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "^1.10.0",
+    "@cloudflare/workers-types": "^5.20261128.1",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.12",
+    "wrangler": "^4.159.0"
+  }
+}
