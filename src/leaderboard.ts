@@ -5,7 +5,7 @@ export const TOP_N = 50;
 
 export interface Entry {
 	id: string; // random player ID
-	name: string; // the player's 3-letter initials
+	name: string; // the player's initials (2 or 3 letters)
 	score: number;
 	app: string; // game version that posted it
 	at: string; // ISO time the score was accepted

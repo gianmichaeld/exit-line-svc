@@ -20,7 +20,7 @@ export interface ScorePost {
 	level: number;
 	score: number;
 	app: string;
-	name: string; // required arcade-style initials: exactly 3 letters A-Z
+	name: string; // required arcade-style initials: 2 or 3 letters A-Z
 	replay?: unknown;
 }
 
@@ -47,7 +47,7 @@ export function parseScorePost(body: unknown): ScorePost | string {
 	return post;
 }
 
-// Player initials, like old arcade games.
-export const NAME = /^[A-Z]{3}$/;
+// Player initials, like old arcade games: 2 or 3 letters.
+export const NAME = /^[A-Z]{2,3}$/;
 
 

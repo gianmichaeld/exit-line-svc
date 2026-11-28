@@ -1,7 +1,7 @@
 // Exit Line rankings service (Cloudflare Worker).
 //
 //   POST /v1/players  -> { id, token }            register an anonymous player
-//   POST /v1/scores   { id, token, gen, level, score, app, name, replay? }   name: 3 letters A-Z
+//   POST /v1/scores   { id, token, gen, level, score, app, name, replay? }   name: 2-3 letters A-Z
 //                     -> { rank, improved }       rank is null outside the top 50
 //
 // Leaderboards are public static files in the SCORES bucket, served at
