@@ -24,9 +24,8 @@ number becomes a different puzzle, so each generator version has its own leaderb
 The Worker checks the token, merges the score into `v{gen}/{level}.json` and writes the file back
 only if nobody else changed it in the meantime (an R2 conditional write); otherwise it re-reads and
 tries again. A player appears at most once per level, with their best score. Equal scores rank the
-earlier one higher. `name` is optional arcade-style initials (exactly 3 letters A-Z); without it the
-entry shows `anon-` and the start of the ID. Posting new initials updates them in that level's list
-even if the score isn't better.
+earlier one higher. `name` is required: arcade-style initials, exactly 3 letters A-Z. Posting new
+initials updates them in that level's list even if the score isn't better.
 
 ### A level file
 
@@ -47,7 +46,7 @@ leaders can be checked once verification exists.
 
 - **Player ID**: random, made by the server; not linked to your device, account or name. Public in
   the level files.
-- **Initials**: the 3 letters you choose in the game, if any. Public in the level files.
+- **Initials**: the 3 letters you choose in the game (required to post a score). Public in the level files.
 - **Per score**: generator version, level, score, game version, time, and an optional replay (the
   order and timing of your taps). Everything except the replay is public in the level files; the
   replay is private and only kept while you're in that level's top 50.

@@ -1,7 +1,7 @@
 // Exit Line rankings service (Cloudflare Worker).
 //
 //   POST /v1/players  -> { id, token }            register an anonymous player
-//   POST /v1/scores   { id, token, gen, level, score, app, name?, replay? }
+//   POST /v1/scores   { id, token, gen, level, score, app, name, replay? }   name: 3 letters A-Z
 //                     -> { rank, improved }       rank is null outside the top 50
 //
 // Leaderboards are public static files in the SCORES bucket, served at
@@ -9,7 +9,7 @@
 
 import { emptyBoard, mergeScore, type Board, type Entry } from "./leaderboard";
 import { checkToken, newPlayerId, signToken } from "./token";
-import { anonName, MAX_BODY_BYTES, parseScorePost, type ScorePost } from "./validate";
+import { MAX_BODY_BYTES, parseScorePost, type ScorePost } from "./validate";
 
 export interface Env {
 	SCORES: R2Bucket;
@@ -92,7 +92,7 @@ async function postScore(req: Request, env: Env): Promise<Response> {
 			board = emptyBoard(post.gen, post.level, now);
 		}
 
-		const entry: Entry = { id: post.id, name: post.name ?? anonName(post.id), score: post.score, app: post.app, at: now };
+		const entry: Entry = { id: post.id, name: post.name, score: post.score, app: post.app, at: now };
 		const result = mergeScore(board, entry, now);
 		if (!result.changed) return json(200, { rank: result.rank, improved: false });
 

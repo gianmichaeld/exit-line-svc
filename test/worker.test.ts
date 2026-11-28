@@ -23,7 +23,7 @@ function post(path: string, body: unknown, headers: Record<string, string> = {})
 }
 
 async function submit(p: { id: string; token: string }, score: number, extra: Record<string, unknown> = {}) {
-	const res = await post("/v1/scores", { ...p, gen: 1, level: 1, score, app: "0.4.1", ...extra });
+	const res = await post("/v1/scores", { ...p, gen: 1, level: 1, score, app: "0.4.1", name: "AAA", ...extra });
 	return { status: res.status, body: (await res.json()) as any };
 }
 
@@ -48,7 +48,7 @@ describe("posting scores", () => {
 		const r = await submit(p, 120, { gen: 7, level: 3 });
 		expect(r).toEqual({ status: 200, body: { rank: 1, improved: true } });
 		const f = await file(7, 3);
-		expect(f!.data).toMatchObject({ gen: 7, level: 3, top: [{ id: p.id, name: "anon-" + p.id.slice(0, 4), score: 120, app: "0.4.1" }] });
+		expect(f!.data).toMatchObject({ gen: 7, level: 3, top: [{ id: p.id, name: "AAA", score: 120, app: "0.4.1" }] });
 		expect(f!.obj.httpMetadata).toMatchObject({ contentType: "application/json", cacheControl: "public, max-age=60" });
 		expect(await file(1, 3)).toBeNull(); // generator versions are separate leaderboards
 	});
@@ -120,6 +120,7 @@ describe("rejections", () => {
 		["missing gen", { gen: undefined }],
 		["bad app version", { app: "<script>" }],
 		["huge replay", { replay: "x".repeat(17 * 1024) }],
+		["missing initials", { name: undefined }],
 		["lowercase initials", { name: "abc" }],
 		["4-letter initials", { name: "ABCD" }],
 		["initials with a digit", { name: "AB1" }],
